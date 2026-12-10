@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datt Dixit</title>
+<meta name="description" content="Datt Dixit — infrastructure for AI agents, C++ and quant systems, DevOps.">
+<meta property="og:title" content="Datt Dixit">
+<meta property="og:description" content="Infrastructure for AI agents · C++ & quant systems · DevOps">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattdixit.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310b981'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%23061a12'>DD</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f7;--surface:#fff;--text:#111714;--muted:#5b665f;--line:#e2e7e3;
+  --accent:#0f9d6c;--accent-soft:#e3f5ee;--chip:#eef2ef;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0b0f0d;--surface:#121815;--text:#e8eeea;--muted:#93a199;--line:#1f2924;
+        --accent:#34d399;--accent-soft:#11281f;--chip:#18211c;}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .logo{font-weight:700;text-decoration:none}
+nav .logo span{color:var(--accent)}
+nav ul{display:flex;gap:20px;list-style:none;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-size:14px}
+nav ul a:hover{color:var(--text)}
+
+header{padding:88px 0 64px}
+.tag{display:inline-block;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:20px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:620px;color:var(--muted);font-size:1.125rem;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04140d}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:24px}
+
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.icon{font-size:22px;margin-bottom:10px;display:block}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.proj{display:flex;flex-direction:column;text-decoration:none;transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--accent);transform:translateY(-2px)}
+.proj.feature{grid-column:1/-1}
+.proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.proj .arrow{color:var(--accent);font-size:18px}
+.proj p{flex:1}
+.stat{display:inline-block;font-size:13px;color:var(--accent);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--chip);color:var(--muted)}
+
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack .chip{font-size:14px;padding:6px 12px}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  nav ul{gap:14px}
+  header{padding:56px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover,.proj:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo mono" href="#">datt<span>.</span>dixit</a>
+    <ul>
+      <li><a href="#focus">Focus</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#stack">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <span class="tag mono">⚡ building infra for AI agents</span>
+    <h1>Hi, I'm Datt.<br>I build <em>fast, reliable</em> systems.</h1>
+    <p class="lede">Infrastructure for AI agents, low-latency C++ and quant systems, and the CI/CD, Docker and Kubernetes plumbing that keeps them running.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/DattDixit" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="#work">See my work ↓</a>
+    </div>
+  </header>
+
+  <section id="focus">
+    <h2>What I'm working on</h2>
+    <div class="focus">
+      <div class="card"><span class="icon">🖥️</span><h3>Agents with their own computers</h3><p>Sandboxed environments where every AI agent gets an isolated machine — and you can watch everything it does.</p></div>
+      <div class="card"><span class="icon">⚙️</span><h3>DevOps that holds up</h3><p>CI/CD pipelines, containers, health checks and Kubernetes — services that recover on their own.</p></div>
+      <div class="card"><span class="icon">📈</span><h3>C++ &amp; quant</h3><p>Allocation-free data structures, order books, options pricing and ML-driven trading research.</p></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <div class="projects">
+      <a class="card proj feature" href="https://github.com/DattDixit/cubicle" rel="noopener">
+        <div class="top"><h3 class="mono">cubicle</h3><span class="arrow">↗</span></div>
+        <p>Every agent gets its own computer. You see everything it does.</p>
+        <div class="chips"><span class="chip">Go</span><span class="chip">AI agents</span><span class="chip">sandboxing</span></div>
+      </a>
+      <a class="card proj feature" href="https://github.com/DattDixit/orderbook" rel="noopener">
+        <div class="top"><h3 class="mono">orderbook</h3><span class="arrow">↗</span></div>
+        <p>Limit order book in C++20: a <code>std::map</code> reference (v0) and an allocation-free book (v1) with a memory pool, intrusive FIFO queues and bitmap price levels. Tested against a reference model and benchmarked in CI.</p>
+        <span class="stat mono">1.6–5.6× faster · 2× lower p99</span>
+        <div class="chips"><span class="chip">C++20</span><span class="chip">low latency</span><span class="chip">benchmarks</span><span class="chip">CI</span></div>
+      </a>
+      <a class="card proj" href="https://github.com/DattDixit/reliable-http-service" rel="noopener">
+        <div class="top"><h3 class="mono">reliable-http-service</h3><span class="arrow">↗</span></div>
+        <p>A small Go JSON service packaged with Docker Compose: HTTP health checks, automatic restart policy and a scripted recovery test.</p>
+        <div class="chips"><span class="chip">Go</span><span class="chip">Docker</span><span class="chip">reliability</span></div>
+      </a>
+      <a class="card proj" href="https://github.com/DattDixit/NIFTY-50-Options-Pricing-using-Black-Scholes-and-Monte-Carlo-Simulation" rel="noopener">
+        <div class="top"><h3 class="mono">nifty-50-options-pricing</h3><span class="arrow">↗</span></div>
+        <p>Pricing NIFTY 50 index options with Black–Scholes and Monte Carlo simulation, comparing the two approaches.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">quant</span><span class="chip">Monte Carlo</span></div>
+      </a>
+      <a class="card proj" href="https://github.com/DattDixit/unsupervised_learning_trading_algorithm" rel="noopener">
+        <div class="top"><h3 class="mono">unsupervised-trading</h3><span class="arrow">↗</span></div>
+        <p>A trading strategy built on unsupervised learning — clustering stocks by features to drive portfolio selection.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">trading</span></div>
+      </a>
+      <a class="card proj" href="https://github.com/DattDixit/twitter_sentiment_investing" rel="noopener">
+        <div class="top"><h3 class="mono">twitter-sentiment-investing</h3><span class="arrow">↗</span></div>
+        <p>Using social-media sentiment as a signal for building and evaluating an investment strategy.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">NLP</span><span class="chip">trading</span></div>
+      </a>
+      <a class="card proj" href="https://github.com/DattDixit/devops1" rel="noopener">
+        <div class="top"><h3 class="mono">devops1</h3><span class="arrow">↗</span></div>
+        <p>A CI/CD demo pipeline for a Python app.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">CI/CD</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <div class="stack mono">
+      <span class="chip">C++</span><span class="chip">Python</span><span class="chip">Go</span><span class="chip">TypeScript</span>
+      <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span><span class="chip">Linux</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Datt Dixit</span>
+    <a href="https://github.com/DattDixit" rel="noopener">github.com/DattDixit</a>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
