@@ -101,6 +101,17 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .card:hover{border-color:var(--line2)}
 .card:hover::before{opacity:1}
 
+/* services */
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.offer{display:flex;flex-direction:column}
+.offer .label{font-size:12px;color:var(--a1);margin-bottom:12px}
+.offer h3{font-size:1.4rem;letter-spacing:-.02em}
+.offer .price{font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:8px 0 4px}
+.offer .note{font-size:13px;color:var(--muted)}
+.offer .wins{margin-top:18px}
+.terms{margin-top:22px;color:var(--muted);font-size:14px;max-width:760px}
+.terms b{color:var(--text);font-weight:600}
+
 /* experience */
 .timeline{margin-top:56px;display:grid;gap:22px}
 .job{display:grid;grid-template-columns:220px 1fr;gap:34px}
@@ -195,6 +206,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .term{transform:none}
   .stats{grid-template-columns:repeat(2,1fr)}
   .job{grid-template-columns:1fr;gap:12px}
+  .offers{grid-template-columns:1fr}
   .proj,.proj.big{grid-column:span 6}
   .proj.big{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr 1fr}
@@ -223,6 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <a class="logo mono" href="#top"><span class="p">~/</span>datt<span class="cursor"></span></a>
     <ul class="mono">
       <li><a href="#impact">impact</a></li>
+      <li><a href="#services">services</a></li>
       <li><a href="#experience">experience</a></li>
       <li><a href="#projects">projects</a></li>
       <li><a href="#stack">stack</a></li>
@@ -235,12 +248,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <header class="hero">
       <div>
-        <div class="status mono"><span class="dot"></span>running in production · Sigma Infosolutions</div>
+        <div class="status mono"><span class="dot"></span>available for AWS audits</div>
         <h1>Datt<br><span class="grad">Dixit.</span></h1>
         <p class="role mono"><span class="m" style="color:var(--a1)">$</span> <span class="typed" id="typed"></span><span class="caret"></span></p>
         <p class="lede">I build and run <b>production Kubernetes platforms on AWS</b> for a multi-tenant fintech SaaS — Terraform, EKS, Istio, zero-trust access, CI/CD — and write the <b>Go</b> that runs on top of them. On the side, I give <b>every AI agent its own locked-down computer</b>.</p>
         <div class="cta">
-          <a class="btn primary" href="#projects">See what I've built ↓</a>
+          <a class="btn primary" href="#services">AWS cost audit · $50</a>
+          <a class="btn" href="#projects">See what I've built ↓</a>
           <a class="btn" href="https://github.com/DattDixit" rel="noopener">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
           <a class="btn" href="https://linkedin.com/in/datt-dixit" rel="noopener">
@@ -260,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <h2 class="rv">Infrastructure that is <span class="grad">cheaper, safer and quieter</span> than I found it.</h2>
       <p class="sub rv">Numbers from running the platform behind a multi-tenant fintech SaaS product.</p>
       <div class="stats rv">
-        <div class="stat"><div class="n" data-count="13" data-pre="$" data-suf="K">$0K</div><div class="l">AWS spend cut per year</div></div>
+        <div class="stat"><div class="n" data-count="25" data-pre="~$" data-suf="K">~$25K</div><div class="l">AWS spend cut per year</div></div>
         <div class="stat"><div class="n" data-count="115" data-pre="~">0</div><div class="l">microservices across 19 environments</div></div>
         <div class="stat"><div class="n" data-count="42" data-suf=" GB">0</div><div class="l">per day of wasted EKS audit-log ingestion removed</div></div>
         <div class="stat"><div class="n" data-count="500" data-suf="+">0</div><div class="l">commits to the shared Jenkins library</div></div>
@@ -268,9 +282,42 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </section>
 
+  <section id="services">
+    <div class="wrap">
+      <div class="kicker mono rv">02 / services</div>
+      <h2 class="rv">Find out what your <span class="grad">AWS bill is wasting</span>.</h2>
+      <p class="sub rv">Start with a small fixed-price report. Pay for fixes only if you want them.</p>
+      <div class="offers">
+        <div class="card offer rv">
+          <div class="label mono">step 1 · report</div>
+          <h3>AWS cost audit</h3>
+          <div class="price">$50</div>
+          <div class="note">Launch price for the first 5 clients</div>
+          <ul class="wins"><li>Your top savings, ranked</li><li>Estimated dollars per month for each</li><li>Risk of each change</li><li>Read-only access</li></ul>
+        </div>
+        <div class="card offer rv">
+          <div class="label mono">step 2 · optional</div>
+          <h3>Cost fixes</h3>
+          <div class="price">2 months of savings</div>
+          <div class="note">$300 minimum, one-time fee</div>
+          <ul class="wins"><li>You approve every change</li><li>Rollback plan for each one</li><li>Savings measured over 30 days</li><li>You keep the savings after that</li></ul>
+        </div>
+        <div class="card offer rv">
+          <div class="label mono">fixed scope</div>
+          <h3>Infrastructure upgrades</h3>
+          <div class="price">Fixed quote</div>
+          <div class="note">Agreed before work starts</div>
+          <ul class="wins"><li>EKS and Istio upgrades</li><li>Terraform clean-up</li><li>Autoscaling with Karpenter and KEDA</li><li>Monitoring and alerting</li></ul>
+        </div>
+      </div>
+      <p class="terms rv"><b>Best fit:</b> AWS bills above about $3,000 a month. Savings are measured per fix in AWS Cost Explorer, using a method we agree in writing first.</p>
+      <div class="cta rv"><a class="btn primary" href="mailto:dattdixit7777@gmail.com?subject=AWS%20cost%20audit">Ask for an audit</a></div>
+    </div>
+  </section>
+
   <section id="experience">
     <div class="wrap">
-      <div class="kicker mono rv">02 / experience</div>
+      <div class="kicker mono rv">03 / experience</div>
       <h2 class="rv">Where I've <span class="grad">shipped</span>.</h2>
       <div class="timeline">
         <article class="card job rv">
@@ -278,12 +325,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <div>
             <h3>DevOps Engineer</h3>
             <ul class="wins">
-              <li>Cut production AWS spend by <span class="hl">~$13K/year</span> by right-sizing AWS Config recording across 4 regions, eliminating <b>42 GB/day</b> of unused EKS audit-log ingestion, and auto-shutting non-production clusters off-hours.</li>
+              <li>Cut AWS spend by <span class="hl">~$25K/year</span>, mainly by retiring large <b>Dgraph</b> clusters and moving them to <b>RDS</b>, plus right-sizing AWS Config recording across 4 regions, eliminating <b>42 GB/day</b> of unused EKS audit-log ingestion, and auto-shutting non-production clusters off-hours.</li>
               <li>Manage <b>19 environments across 2 AWS accounts</b> (~115 microservices) with Terraform — EKS 1.35 and Istio upgrades, VPC peering, automated backups.</li>
               <li>Removed shared credentials for <b>production Kubernetes clusters and databases</b> by rolling out Teleport zero-trust access with per-user DB roles and scoped RBAC.</li>
               <li>Locked down outbound traffic for multi-tenant workloads in a <b>5-phase rollout</b> using NetworkPolicies and Istio egress gateways, validated by an automated test harness.</li>
               <li>Automated <b>SOC 2</b> evidence collection with Terraform-managed AWS Config conformance packs and scheduled CI; enforced least-privilege IAM by removing wildcard permissions.</li>
-              <li>Made services scale on load with <b>KEDA</b> event-driven autoscaling and <b>Karpenter</b>; resolved a production message-broker outage by moving NATS JetStream off spot capacity.</li>
+              <li>Made services scale on load with <b>KEDA</b> event-driven autoscaling and <b>Karpenter</b>; resolved a production NATS JetStream outage by tracing it to exhausted EFS I/O credits in ~25 minutes, then moving storage to EBS.</li>
               <li>Extended a Jenkins shared library (<b>500+ commits</b>) with code-quality scanning, container vulnerability gates and team-based deployment approvals.</li>
               <li>Cut alert noise and sped up triage with Prometheus, Grafana and Alertmanager plus <b>LLM-assisted alert analysis</b> routed to Slack.</li>
             </ul>
@@ -312,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section id="projects">
     <div class="wrap">
-      <div class="kicker mono rv">03 / projects</div>
+      <div class="kicker mono rv">04 / projects</div>
       <h2 class="rv">Things I build <span class="grad">because they're hard</span>.</h2>
       <div class="projects">
         <a class="card proj big rv" href="https://github.com/cubicle-agent-computer/cubicle" rel="noopener">
@@ -371,7 +418,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section id="stack">
     <div class="wrap">
-      <div class="kicker mono rv">04 / stack</div>
+      <div class="kicker mono rv">05 / stack</div>
       <h2 class="rv"><span class="grad">kubectl get</span> skills</h2>
       <div class="skills">
         <div class="card skill rv"><h4 class="mono">cloud <span>11/11 ready</span></h4><div class="pods mono"><span class="pod">AWS</span><span class="pod">EKS</span><span class="pod">EC2</span><span class="pod">IAM</span><span class="pod">VPC</span><span class="pod">RDS</span><span class="pod">S3</span><span class="pod">CloudWatch</span><span class="pod">AWS Config</span><span class="pod">Security Hub</span><span class="pod">Bedrock</span></div></div>
@@ -386,7 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section id="education">
     <div class="wrap">
-      <div class="kicker mono rv">05 / education</div>
+      <div class="kicker mono rv">06 / education</div>
       <h2 class="rv">Foundations.</h2>
       <div class="edu">
         <div class="card rv"><div class="badge">🎓</div><div class="mono" style="font-size:13px;color:var(--muted)">Aug 2021 — May 2025 · Gandhinagar, India</div><h3>B.Tech in Computer Science</h3><p>Pandit Deendayal Energy University</p></div>
@@ -397,9 +444,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <div class="kicker mono rv" style="justify-content:center">06 / contact</div>
+      <div class="kicker mono rv" style="justify-content:center">07 / contact</div>
       <h2 class="rv">Let's build something <span class="grad">that doesn't page anyone at 3am.</span></h2>
-      <p class="sub rv">Platform, DevOps, Go or agent-infrastructure work — reach out.</p>
+      <p class="sub rv">AWS cost audits, platform, DevOps, Go or agent-infrastructure work — reach out.</p>
       <div class="cta rv">
         <a class="btn primary mono" href="mailto:dattdixit7777@gmail.com">✉ dattdixit7777@gmail.com</a>
         <a class="btn" href="https://linkedin.com/in/datt-dixit" rel="noopener">Connect on LinkedIn</a>
