@@ -143,6 +143,12 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .metric div{font-size:13px;color:var(--muted)}
 .metric strong{display:block;font-size:1.6rem;color:var(--text);letter-spacing:-.03em;font-family:"Space Grotesk",sans-serif}
 
+/* GPUCheck failover diagram */
+.gpu-fleet{width:100%;height:auto;display:block;font-size:13px;letter-spacing:.04em}
+.gpu-flow{stroke-dasharray:5 8;animation:gpu-route 1s linear infinite}
+@keyframes gpu-route{to{stroke-dashoffset:-26}}
+.gpu-arrival{filter:drop-shadow(0 0 6px currentColor);animation:gpu-pulse 3s ease-in-out infinite}
+@keyframes gpu-pulse{50%{opacity:.55}}
 /* sandbox visual */
 .sandbox{position:relative;aspect-ratio:1.25;display:grid;place-items:center}
 .layer{position:absolute;border-radius:18px;border:1px solid;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:11px;letter-spacing:.06em}
@@ -380,10 +386,56 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
         </a>
 
-        <a class="card proj rv" style="grid-column:1 / -1" href="https://dattdixit.github.io/gpucheck-web/" rel="noopener">
-          <div class="label mono">C++ · WebAssembly · interactive demo</div>
-          <h3>GPUCheck <span class="arr">↗</span></h3>
-          <p><b>Can you retire a GPU node and still survive a failure?</b> Simulate a node outage in your browser to see which replicas can move to compatible GPUs. Then remove a node to cut costs and test every remaining single-node failure.</p>
+        <a class="card proj big rv" href="https://dattdixit.github.io/gpucheck-web/" rel="noopener">
+          <div>
+            <div class="label mono">C++ · WebAssembly · interactive demo</div>
+            <h3>GPUCheck <span class="arr">↗</span></h3>
+            <p><b>Can you retire a GPU node and still survive a failure?</b> Simulate a node outage in your browser to see which replicas can move to compatible GPUs. Then remove a node to cut costs and test every remaining single-node failure.</p>
+          </div>
+          <svg class="gpu-fleet mono" viewBox="0 0 460 310" aria-hidden="true">
+            <defs>
+              <pattern id="fleet-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#849bbc" opacity=".22"/></pattern>
+              <g id="fleet-chip" stroke="currentColor">
+                <path d="M-14-18v-6m7 6v-6m7 6v-6m7 6v-6m7 6v-6M-14 18v6m7-6v6m7-6v6m7-6v6m7-6v6M-18-14h-6m6 7h-6m6 7h-6m6 7h-6m6 7h-6M18-14h6m-6 7h6m-6 7h6m-6 7h6m-6 7h6" stroke-width="2"/>
+                <rect x="-18" y="-18" width="36" height="36" rx="5" fill="currentColor" fill-opacity=".12"/>
+                <rect x="-10" y="-10" width="20" height="20" rx="2" fill="currentColor" fill-opacity=".55"/>
+              </g>
+            </defs>
+            <rect width="460" height="310" rx="18" fill="url(#fleet-grid)"/>
+            <g transform="translate(12 99)" color="#ff807c">
+              <rect width="152" height="112" rx="14" fill="#25151d" stroke="currentColor" stroke-opacity=".65"/>
+              <text x="14" y="25" fill="currentColor">NODE 01</text>
+              <text x="88" y="25" fill="currentColor">× DOWN</text>
+              <use href="#fleet-chip" x="43" y="68" opacity=".45"/>
+              <use href="#fleet-chip" x="109" y="68" opacity=".45"/>
+              <path d="M35 60l16 16m0-16L35 76m66-16 16 16m0-16-16 16" stroke="currentColor" stroke-width="2"/>
+            </g>
+            <g color="#34f5c5">
+              <g opacity=".28"><path id="gpu-path-0" d="M164 130h28q16 0 16 -16v-30q0 -16 16 -16h60" fill="none" stroke="currentColor"/></g>
+              <use href="#gpu-path-0" class="gpu-flow" stroke-width="2"/>
+              <path d="M274 62l9 6-9 6" stroke="currentColor" stroke-width="2" fill="none"/>
+              <g transform="translate(284 12)">
+                <rect width="164" height="112" rx="14" fill="#0c1420" stroke="currentColor" stroke-opacity=".6"/>
+                <text x="15" y="25" fill="#d9e5f4">NODE 02</text>
+                <text x="128" y="25" fill="currentColor">+1</text>
+                <use class="gpu-arrival" href="#fleet-chip" x="47" y="68"/>
+                <use href="#fleet-chip" x="117" y="68" color="#758aa7"/>
+              </g>
+            </g>
+            <g color="#b18aff">
+              <g opacity=".28"><path id="gpu-path-1" d="M164 180h28q16 0 16 16v30q0 16 16 16h60" fill="none" stroke="currentColor"/></g>
+              <use href="#gpu-path-1" class="gpu-flow" stroke-width="2"/>
+              <path d="M274 236l9 6-9 6" stroke="currentColor" stroke-width="2" fill="none"/>
+              <g transform="translate(284 186)">
+                <rect width="164" height="112" rx="14" fill="#0c1420" stroke="currentColor" stroke-opacity=".6"/>
+                <text x="15" y="25" fill="#d9e5f4">NODE 03</text>
+                <text x="128" y="25" fill="currentColor">+1</text>
+                <use class="gpu-arrival" href="#fleet-chip" x="47" y="68"/>
+                <use href="#fleet-chip" x="117" y="68" color="#758aa7"/>
+              </g>
+            </g>
+            <text x="366" y="160" text-anchor="middle" fill="#34f5c5">✓ 2/2 restored</text>
+          </svg>
         </a>
 
         <a class="card proj rv" href="https://github.com/DattDixit/orderbook" rel="noopener">
